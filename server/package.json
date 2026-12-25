@@ -14,7 +14,8 @@
     "db:bootstrap": "tsx src/db/bootstrap.ts",
     "db:plans:reset": "tsx src/db/reset-plans.ts",
     "db:reindex": "tsx src/db/reindex.ts",
-    "db:feature-tour": "tsx src/db/seed-feature-tour.ts"
+    "db:feature-tour": "tsx src/db/seed-feature-tour.ts",
+    "check:arch": "node scripts/check-architecture.mjs"
   },
   "dependencies": {
     "@ai-sdk/langchain": "^3.0.86",
@@ -43,15 +44,15 @@
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
     "langfuse-langchain": "^3.38.20",
-    "nodemailer": "^10.0.9",
+    "nodemailer": "^10.1.4",
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.0",
     "pino": "^10.3.1",
     "pino-http": "^11.0.0",
     "stripe": "^22.6.2",
-    "tar": "^7.5.22",
+    "tar": "^8.0.2",
     "yaml": "^2.9.1",
-    "zod": "^4.4.3"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
