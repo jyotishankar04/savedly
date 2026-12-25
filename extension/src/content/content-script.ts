@@ -323,7 +323,7 @@ function shouldShowFloatingButton(): Promise<boolean> {
   return new Promise((resolve) => {
     chrome.storage.local.get([SIGNED_IN_STORAGE_KEY, SHOW_FLOATING_ICON_STORAGE_KEY], (result) => {
       const signedIn = !!result[SIGNED_IN_STORAGE_KEY];
-      const enabled = result[SHOW_FLOATING_ICON_STORAGE_KEY] ?? true; // defaults on
+      const enabled = result[SHOW_FLOATING_ICON_STORAGE_KEY] !== false; // defaults on
       resolve(signedIn && enabled);
     });
   });
