@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { usePathname, useRouter } from "next/navigation";
 import { NextStepProvider, NextStep } from "nextstepjs";
 import { useNextAdapter } from "nextstepjs/adapters/next";
@@ -143,7 +144,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <DuplicateAskHost />
 
       <AskWidget />
-      <ExtensionInstallPrompt />
+      {CHROME_EXTENSION_ENABLED && <ExtensionInstallPrompt />}
       <UpgradeDialog />
       <DropToSave />
       {listKeysDialog}

@@ -1,6 +1,7 @@
 "use client";
 
 import { MessageCircleQuestion, Search, Network, LockKeyhole, Layers, CalendarClock, Route, Globe as GlobeLucide, BarChart3, type LucideIcon } from "lucide-react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Type as KeywordIcon } from "lucide-react";
@@ -121,7 +122,7 @@ function MiniCaptureSurfaces() {
   const surfaces: { label: string; soon: boolean; render: () => React.ReactNode }[] = [
     { label: "Web", soon: false, render: () => <GlobeLucide className="h-3.5 w-3.5 text-primary" strokeWidth={2.25} /> },
     { label: "Import", soon: false, render: () => <HugeiconsIcon icon={Upload} strokeWidth={2.25} className="h-3.5 w-3.5 text-primary" /> },
-    { label: "Extension", soon: true, render: () => <HugeiconsIcon icon={ChromeIcon} strokeWidth={2.25} className="h-3.5 w-3.5 text-primary" /> },
+    ...(CHROME_EXTENSION_ENABLED ? [{ label: "Extension", soon: false, render: () => <HugeiconsIcon icon={ChromeIcon} strokeWidth={2.25} className="h-3.5 w-3.5 text-primary" /> }] : []),
   ];
   return (
     <div className="grid h-full w-full grid-cols-2 gap-1.5 p-3">
@@ -210,7 +211,7 @@ const FEATURES: Feature[] = [
   {
     icon: GlobeLucide,
     title: "Wherever you already are",
-    description: "The dashboard and bulk import work today — the browser extension is on the way.",
+    description: "Save from the dashboard or import your bookmarks in bulk.",
     visual: <MiniCaptureSurfaces />,
   },
   {

@@ -1,4 +1,5 @@
 import { PuzzleIcon as Puzzle, Upload01Icon as Upload, KeyboardIcon as Keyboard } from "@hugeicons/core-free-icons";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 
 // Step 2: what they'll use Savedly for. There used to be a second question
 // ("What do you save most?") with twelve chips; it asked nearly the same
@@ -16,13 +17,13 @@ export const interests = [
 // Step 5. Each row opens a short looping clip of it in use (the same clips
 // as the What's new tour, in public/whats-new/loops/).
 export const captureChannels = [
-  {
+  ...(CHROME_EXTENSION_ENABLED ? [{
     label: "Browser extension",
     desc: "Save the current page with Ctrl/Cmd + Shift + S",
     icon: Puzzle,
     clip: "/whats-new/loops/extension.webp",
     about: "Save the page you're on, a link, some text, an image or a screenshot, without leaving it. Click the Savedly button in Chrome's toolbar, right-click anything, or press Ctrl/Cmd + Shift + S.",
-  },
+  }] : []),
   {
     label: "Quick Capture",
     desc: "Press Ctrl/Cmd + Q anywhere in the dashboard",

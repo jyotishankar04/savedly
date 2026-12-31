@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Streamdown } from "streamdown";
@@ -14,9 +15,7 @@ import { cn } from "@/lib/utils";
 // The short questions, answered here, and one more row where a visitor can
 // type their own. That row is answered by the server from the Help Center's
 // guides (server/src/modules/help-assistant). Every written answer below is
-// checked against the product: the vault is a PIN gate, not encryption; the
-// extension is in the Chrome Web Store (October 2026); there is no native
-// mobile app.
+// checked against the product.
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 /** The grey lines shown while an answer is looked up, and the height of each. */
@@ -50,8 +49,10 @@ const FAQS: Faq[] = [
     answer: "No. It is protected by a PIN, not encrypted. It hides those items from every normal view, search and the assistant until you enter the PIN.",
   },
   {
-    question: "Is there a mobile app or a browser extension?",
-    answer: "There's no native mobile app; the site works in a phone's browser and can be added to your home screen. The browser extension is in the Chrome Web Store: it saves the page you're on, links, text, images and screenshots, using your Savedly sign-in.",
+    question: CHROME_EXTENSION_ENABLED ? "Is there a mobile app or a browser extension?" : "Can I use Savedly on my phone?",
+    answer: CHROME_EXTENSION_ENABLED
+      ? "Use Savedly in your phone’s browser or add it to your home screen. The Chrome extension saves pages, links, text, images and screenshots."
+      : "Yes. Open Savedly in your phone’s browser and add it to your home screen for quick access.",
   },
 ];
 

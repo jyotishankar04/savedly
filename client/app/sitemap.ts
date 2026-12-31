@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { competitors } from "@/lib/data/comparisons";
 import { SELF_HOSTED } from "@/lib/instance";
 import { SITE_URL } from "@/lib/site-url";
@@ -24,7 +25,7 @@ const MARKETING_PAGES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
   { path: "/features", priority: 0.9 },
   { path: "/how-it-works", priority: 0.9 },
-  { path: "/chrome-extension", priority: 0.8 },
+  ...(CHROME_EXTENSION_ENABLED ? [{ path: "/chrome-extension", priority: 0.8 }] : []),
   { path: "/pricing", priority: 0.9 },
   { path: "/vs", priority: 0.8 },
   { path: "/blog", priority: 0.8 },
