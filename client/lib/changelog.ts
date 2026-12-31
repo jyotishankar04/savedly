@@ -1,11 +1,12 @@
 import type { ChangelogEntry, ChangelogMonth } from "@/components/arc/blocks/changelog-feed/changelog-feed";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 
 // What has shipped, newest first. This is what changed for someone using
 // Savedly, not a commit log. Every date is the day the change landed in the
 // repository's history; there are no version numbers because the product has
 // never had numbered releases. Add new entries at the top.
 
-type Item = Omit<ChangelogEntry, "id" | "month" | "date"> & { id?: string };
+type Item = Omit<ChangelogEntry, "id" | "month" | "date"> & { id?: string; extensionOnly?: boolean };
 
 const items: Item[] = [
   {
@@ -82,6 +83,7 @@ const items: Item[] = [
   {
     iso: "2026-10-20",
     kind: "improved",
+    extensionOnly: true,
     title: "The extension keeps up with your tabs",
     summary: "The side panel follows the page you're on, and the extension works in tabs that were open before it was installed or updated.",
     details: [
@@ -92,6 +94,7 @@ const items: Item[] = [
   {
     iso: "2026-10-18",
     kind: "new",
+    extensionOnly: true,
     title: "Savedly for Chrome 1.2: highlights and a side panel",
     summary: "Highlight text on any page, keep Savedly open beside the page, and get suggestions as you save.",
     details: [
@@ -104,6 +107,7 @@ const items: Item[] = [
   {
     iso: "2026-10-18",
     kind: "new",
+    extensionOnly: true,
     title: "Highlights in Savedly",
     summary: "Passages you highlight with the extension appear on the memory, with their notes, and are searchable.",
     details: ["Cards show a small mark when a memory has highlights.", "Removing a highlight in the app removes it from the page too."],
@@ -115,12 +119,13 @@ const items: Item[] = [
     summary: "Links, videos and documents you save wait in your Inbox until you've read them; Remind me brings one back later.",
     details: [
       "Mark as read, or snooze until later today, tomorrow, next week or a time you pick.",
-      "Reminders arrive in the app, by email and as a notification from the extension. Ask can set one for you.",
+      "Reminders arrive in the app and by email. Ask can set one for you.",
     ],
   },
   {
     iso: "2026-10-18",
     kind: "new",
+    extensionOnly: true,
     title: "Savedly for Chrome 1.1: it knows what you've saved",
     summary: "A ✓ on the Savedly icon shows the page is already saved, and you can search your library from the extension or the address bar.",
     details: [
@@ -195,7 +200,7 @@ const items: Item[] = [
     kind: "new",
     title: "Duplicate detection",
     summary: "Savedly notices when you are saving something you already have.",
-    details: ["You are asked before a duplicate is saved from the app.", "Saves made elsewhere, such as from the browser extension, send a notification instead."],
+    details: ["You are asked before a duplicate is saved from the app.", "Saves made elsewhere send a notification instead."],
   },
   {
     iso: "2026-10-08",
@@ -332,12 +337,14 @@ function shortDate(iso: string): string {
   return `${MONTH_NAMES[month! - 1]!.slice(0, 3)} ${day}`;
 }
 
-export const changelogEntries: ChangelogEntry[] = items.map((item, index) => ({
-  ...item,
-  id: item.id ?? `${item.iso}-${index}`,
-  month: item.iso.slice(0, 7),
-  date: shortDate(item.iso),
-}));
+export const changelogEntries: ChangelogEntry[] = items
+  .map((item, index) => ({
+    ...item,
+    id: item.id ?? `${item.iso}-${index}`,
+    month: item.iso.slice(0, 7),
+    date: shortDate(item.iso),
+  }))
+  .filter((entry) => CHROME_EXTENSION_ENABLED || !entry.extensionOnly);
 
 /** The months that have entries, newest first. */
 export const changelogMonths: ChangelogMonth[] = [...new Set(changelogEntries.map((entry) => entry.month))].map((key) => {

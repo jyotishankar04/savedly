@@ -20,7 +20,7 @@ import {
 import { ChromeLogo } from "@/components/chrome-logo";
 import { LogoMark } from "@/components/logo";
 import { useAuthCta } from "@/hooks/use-auth-cta";
-import { CHROME_WEB_STORE_URL } from "@/lib/extension";
+import { CHROME_EXTENSION_ENABLED, CHROME_WEB_STORE_URL } from "@/lib/extension";
 import { cn } from "@/lib/utils";
 
 // What Savedly connects to, as a board of tiles seen at an angle, sliding
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 //
 // The tiles are the connectors on the app's own Integrations page
 // (app/(platfrom)/app/integrations), with the same badges: a round, brand-
-// colored disc and a white icon, and Google's own "G". Three work today;
+// colored disc and a white icon, and Google's own "G". The live ones are brighter;
 // the rest are planned, drawn fainter, as that page marks them.
 
 type Kind = "live" | "planned";
@@ -75,7 +75,7 @@ const T = {
 // Savedly from either side and fade out as they reach it. Every row has both
 // kinds of tile, so what works today is always somewhere on screen.
 const TOP: Tile[] = [T.googleCalendar, T.notion, T.reddit, T.github, T.youtube, T.x, T.instagram, T.linkedin];
-const BOTTOM: Tile[] = [T.telegram, T.github, T.whatsapp, T.slack, T.googleCalendar, T.extension, T.raindrop, T.notion];
+const BOTTOM: Tile[] = [T.telegram, T.github, T.whatsapp, T.slack, T.googleCalendar, CHROME_EXTENSION_ENABLED ? T.extension : T.reddit, T.raindrop, T.notion];
 const MIDDLE_LEFT: Tile[] = [T.github, T.raindrop, T.slack, T.googleCalendar];
 const MIDDLE_RIGHT: Tile[] = [T.googleCalendar, T.youtube, T.github, T.whatsapp];
 
@@ -182,7 +182,9 @@ export function ConnectSection() {
             <br className="hidden sm:block" /> you already use
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-            Google Calendar, GitHub and the Chrome extension work today. Notion, Raindrop and more are on the way.
+            {CHROME_EXTENSION_ENABLED
+              ? "Connect Google Calendar, GitHub stars or the Chrome extension."
+              : "Sync events with Google Calendar and import your GitHub stars."}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -193,18 +195,20 @@ export function ConnectSection() {
             {cta.isAuthenticated ? cta.label : "Get started"}
             <HugeiconsIcon icon={ArrowRightIcon} strokeWidth={2} className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
-            <a
-              href={CHROME_WEB_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-            >
-              {/* The colour logo, on a white disc so its blue centre doesn't vanish into the button. */}
-              <span className="grid size-5 place-items-center rounded-full bg-white shadow-sm">
-                <ChromeLogo className="size-4" />
-              </span>
-              Add to Chrome
-            </a>
+            {CHROME_EXTENSION_ENABLED && (
+              <a
+                href={CHROME_WEB_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              >
+                {/* The colour logo, on a white disc so its blue centre doesn't vanish into the button. */}
+                <span className="grid size-5 place-items-center rounded-full bg-white shadow-sm">
+                  <ChromeLogo className="size-4" />
+                </span>
+                Add to Chrome
+              </a>
+            )}
           </div>
 
           <p className="mt-6 text-xs text-muted-foreground">The brighter tiles work today. The fainter ones are planned.</p>

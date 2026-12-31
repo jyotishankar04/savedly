@@ -1,6 +1,6 @@
 # Deploy the API to AWS
 
-This page is for a maintainer who runs the hosted Savedly API. It sets up one small AWS instance and automatic deploys from the `prod-server` branch. When you finish, `https://api.savedly.app` serves the API, and a merge into `prod-server` ships a new version.
+This page documents the previous AWS setup. For the current release workflow and cutover instructions, see [Deploy the API to a VPS](./DEPLOY_VPS.md).
 
 This page doesn't cover the web client (it's deployed separately) or a self-hosted install (see [Self-hosting](./SELF_HOSTING.md)).
 

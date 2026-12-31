@@ -1,19 +1,12 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ChromeIcon, Upload01Icon as Upload } from "@hugeicons/core-free-icons";
 import { Badge } from "@/components/ui/badge";
 import { MEMORY_TYPE_ICONS } from "@/lib/memory-icons";
 
-// Grounded in what actually ships — and, for the Extension, in what the
-// product ITSELF says: app/(platfrom)/app/integrations/page.tsx lists it
-// under category "Coming soon" with the literal description "Not yet
-// published to the Chrome Web Store." An earlier version of this section
-// presented it as a live, present-tense capture surface — wrong, caught by
-// checking the in-app page's own copy, not just whether the code exists in
-// extension/. There's no mobile app — an earlier one was removed from the
-// monorepo entirely, not just deprioritized.
 interface Surface {
   icon: typeof ChromeIcon;
   title: string;
@@ -32,12 +25,11 @@ const SURFACES: Surface[] = [
     title: "Import",
     body: "Bring in an existing bookmarks export or a plain list of links, all at once.",
   },
-  {
+  ...(CHROME_EXTENSION_ENABLED ? [{
     icon: ChromeIcon,
     title: "Extension",
-    body: "Quick-capture from any tab with a keyboard shortcut — not yet published to the Chrome Web Store.",
-    comingSoon: true,
-  },
+    body: "Save from any tab with a keyboard shortcut.",
+  }] : []),
 ];
 
 const containerVariants: Variants = {
@@ -87,8 +79,7 @@ export function EverywhereSection() {
           Capture doesn&apos;t wait for you to switch apps.
         </h2>
         <p className="mt-4 text-base text-pretty text-muted-foreground">
-          Save from the dashboard today, or bring in what you already have — the
-          browser extension is on the way.
+          Save from the dashboard or import an existing list of links.
         </p>
       </div>
 
@@ -97,7 +88,7 @@ export function EverywhereSection() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.25 }}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
         {SURFACES.map((surface) => (
           <motion.div key={surface.title} variants={cardVariants}>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
@@ -80,12 +81,12 @@ const productLinks: MenuEntry[] = [
     description: "One save followed step by step, and what runs where.",
     href: "/how-it-works",
   },
-  {
+  ...(CHROME_EXTENSION_ENABLED ? [{
     title: "Chrome extension",
     icon: ChromeIcon,
     description: "Save, highlight and search without leaving the page.",
     href: "/chrome-extension",
-  },
+  }] : []),
   {
     title: "Changelog",
     icon: GitBranchIcon,
@@ -217,7 +218,7 @@ const PRODUCT_MENU: MegaMenuProps = {
     {
       label: "Get Savedly",
       links: [
-        { title: "Chrome extension", href: "/chrome-extension" },
+        ...(CHROME_EXTENSION_ENABLED ? [{ title: "Chrome extension", href: "/chrome-extension" }] : []),
         { title: "Self-host it", href: "/help/docs/self-host/self-host" },
         { title: "Changelog", href: "/changelog" },
       ],
@@ -241,7 +242,7 @@ const RESOURCES_MENU: MegaMenuProps = {
       label: "Learn",
       links: [
         { title: "Getting started", href: "/help/docs/get-started/getting-started" },
-        { title: "Save from Chrome", href: "/help/docs/get-started/extension" },
+        ...(CHROME_EXTENSION_ENABLED ? [{ title: "Save from Chrome", href: "/help/docs/get-started/extension" }] : []),
         { title: "Import your bookmarks", href: "/help/docs/get-started/import" },
         { title: "Self-host it", href: "/help/docs/self-host/self-host" },
       ],

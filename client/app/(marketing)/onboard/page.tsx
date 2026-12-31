@@ -36,9 +36,7 @@ function OnboardingFlow() {
   const nextDestination = requestedNext && /^\/s\/[A-Za-z0-9_-]{1,32}$/.test(requestedNext) ? requestedNext : "/app";
   const [step, setStep] = useState(1);
 
-  // Step 6 suggests the Chrome extension, and only to someone on a desktop
-  // Chromium browser who doesn't have it; everyone else goes from 5 to 7,
-  // and the counter shows seven steps instead of eight.
+  // Skip the install step when the extension is unavailable or already installed.
   const extensionStatus = useExtensionStatus();
   const showExtensionStep = extensionStatus === "missing" || extensionStatus === "checking";
   const [extensionOpened, setExtensionOpened] = useState(false);
@@ -186,7 +184,7 @@ function OnboardingFlow() {
 
         {step === 5 && <StepWaysToSave preview={preview} setPreview={setPreview} onContinue={nextStep} />}
 
-        {step === 6 && (
+        {showExtensionStep && step === 6 && (
           <StepExtension extensionStatus={extensionStatus} extensionOpened={extensionOpened} setExtensionOpened={setExtensionOpened} onContinue={nextStep} />
         )}
 

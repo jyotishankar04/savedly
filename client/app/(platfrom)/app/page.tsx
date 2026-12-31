@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -189,11 +190,11 @@ export default function HomePage() {
       {/* Quick save */}
       <section aria-labelledby="home-save" className="space-y-3">
         <h2 id="home-save" className="text-sm font-medium text-muted-foreground">Save something</h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className={cn("grid gap-3", CHROME_EXTENSION_ENABLED ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3")}>
           <SaveAction icon={LinkIcon} label="Save a link" sub="Paste any URL" onClick={openQuickCapture} />
           <SaveAction icon={StickyNote} label="Write a note" sub="Capture a thought" onClick={() => window.dispatchEvent(new CustomEvent("capture:open", { detail: { mode: "note" } }))} />
           <SaveAction icon={Upload} label="Upload a file" sub="Image, PDF or screenshot" onClick={openQuickCapture} />
-          <SaveAction icon={Puzzle} label="Browser extension" sub="Save from any page" href="/app/integrations" />
+          {CHROME_EXTENSION_ENABLED && <SaveAction icon={Puzzle} label="Browser extension" sub="Save from any page" href="/app/integrations" />}
         </div>
       </section>
 
