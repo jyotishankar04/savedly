@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
+import { SnowfallToggle } from "@/components/new-year";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
