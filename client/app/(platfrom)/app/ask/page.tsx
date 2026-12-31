@@ -213,6 +213,11 @@ export default function AskPage() {
                   />
                 ))}
 
+                {status === "error" && (
+                  <p role="alert" className="px-2.5 text-sm text-destructive">
+                    Savedly couldn’t finish answering. Please try again.
+                  </p>
+                )}
                 {status === "submitted" && (
                   <Message align="start">
                     <MessageContent>

@@ -29,6 +29,7 @@ import { useGlobalShortcuts } from "./use-global-shortcuts";
 import { useLockVaultOnLeave, usePasteToSave } from "./use-shell-effects";
 import { DesktopSidebar } from "./desktop-sidebar";
 import { Topbar } from "./topbar";
+import { NewYearProvider } from "@/components/new-year";
 import { MobileNavigation } from "./mobile-nav";
 import { CaptureDialog } from "./capture-dialog";
 import { FloatingDock } from "./floating-dock";
@@ -79,6 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <NextStepProvider>
       <NextStep steps={productTourSteps} navigationAdapter={useNextAdapter} cardComponent={TourCard}>
+        <NewYearProvider>
         <TourAutoStart userId={currentUser.id} />
         <AccentColor />
         <div className="flex h-dvh w-screen bg-background text-foreground font-sans overflow-hidden transition-colors duration-300">
@@ -173,6 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       `}</style>
 
         </div>
+        </NewYearProvider>
       </NextStep>
     </NextStepProvider>
   );

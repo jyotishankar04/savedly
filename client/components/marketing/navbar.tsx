@@ -546,6 +546,7 @@ function MarketingNavbar() {
           {/* Only from lg up: at md the bar is already full. The mobile menu carries it below. */}
           <GithubStarButton variant="nav" className="hidden lg:inline-flex" />
 
+          <SnowfallToggle />
           {/* Theme Toggle */}
           <Button
             variant="ghost"
@@ -612,6 +613,7 @@ function MarketingNavbar() {
 
         {/* Mobile Navigation */}
         <div className="ml-auto flex md:hidden items-center gap-1.5">
+          <SnowfallToggle />
           {/* Theme Toggle (Mobile) */}
           <Button
             variant="ghost"

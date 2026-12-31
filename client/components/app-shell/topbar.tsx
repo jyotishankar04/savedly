@@ -15,6 +15,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { UserAvatar, useUser } from "@/context/UserContext";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { SnowfallToggle } from "@/components/new-year";
 
 /** Topbar Header (desktop) */
 export function Topbar({
@@ -74,6 +75,7 @@ export function Topbar({
               {unreadCount > 0 && <span className="absolute top-1 right-1 h-1.5 w-1.5 bg-primary rounded-full" />}
             </Link>
 
+            <SnowfallToggle />
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="h-8 w-8 rounded-full border border-border/60 hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground"
