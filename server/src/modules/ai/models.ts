@@ -14,6 +14,7 @@ type ModelTier = "fast" | "reasoning" | "vision";
 
 /** Model IDs can carry a vendor prefix, e.g. OpenRouter's "openai/gpt-5-nano". */
 const bareModelId = (model: string) => model.toLowerCase().replace(/^.*\//, "");
+// This returns the model id without the vendor prefix, e.g. "gpt-5-nano" for "openai/gpt-5-nano".
 
 /** OpenAI's reasoning models: the o-series and the GPT-5 family. */
 const isOpenAiReasoningModel = (model: string) => /^(o\d|gpt-5)/.test(bareModelId(model));
@@ -22,6 +23,7 @@ const isOpenAiReasoningModel = (model: string) => /^(o\d|gpt-5)/.test(bareModelI
 // Opus 4.7. Sending one crashed every Fast-role step.
 function rejectsCustomTemperature(model: string): boolean {
   const id = bareModelId(model);
+  if (/^gpt-6-luna(?:-|$)/.test(id)) return true;
   return isOpenAiReasoningModel(id) || /^claude-(opus-4-[7-9]|opus-[5-9]|sonnet-[5-9]|fable|mythos)/.test(id);
 }
 
@@ -53,12 +55,16 @@ export function buildChatModel(credential: ProviderCredentialInput, tier: ModelT
     case AiCredentialProvider.OPENROUTER:
     default: {
       const baseURL = openAiCompatBaseUrl(credential);
+      // Luna rejects function tools with its default Chat Completions effort. LangChain
+      // drops the standard reasoning option for this model, so pass the API field directly.
+      const lunaTools = tier === "reasoning" && credential.provider === AiCredentialProvider.OPENAI && bareModelId(credential.model) === "gpt-6-luna";
       return new ChatOpenAI({
         apiKey: credential.apiKey,
         model: credential.model,
         temperature,
         tags,
         ...(reasoningEffort ? { reasoning: { effort: reasoningEffort } } : {}),
+        ...(lunaTools ? { modelKwargs: { reasoning_effort: "none" } } : {}),
         ...(baseURL ? { configuration: { baseURL } } : {}),
       });
     }

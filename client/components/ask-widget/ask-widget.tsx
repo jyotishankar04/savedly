@@ -469,6 +469,11 @@ export function AskWidget() {
           );
         })}
 
+        {status === "error" && (
+          <p role="alert" className="px-2.5 text-sm text-destructive">
+            Savedly couldn’t finish answering. Please try again.
+          </p>
+        )}
         {status === "submitted" && (
           <div className="flex justify-start">
             <span className="text-sm text-muted-foreground shimmer px-1">Thinking…</span>

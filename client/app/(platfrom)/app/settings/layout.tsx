@@ -28,7 +28,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
     <div className="max-w-4xl mx-auto px-6 py-10 space-y-8 animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-xs text-muted-foreground mt-1">Configure profile details, capture extension sync, your plan and usage, and AI keys.</p>
+        <p className="text-xs text-muted-foreground mt-1">Manage your profile, plan, usage and AI keys.</p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-8">
