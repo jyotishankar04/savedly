@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import * as RechartsPrimitive from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -165,7 +166,7 @@ export default function InsightsPage() {
           <LabelledBars data={data.topDomains} emptyLabel="No links saved yet." />
         </Panel>
 
-        <Panel index={9} title="How you save" subtitle="Extension, mobile, or straight from the app">
+        <Panel index={9} title="How you save" subtitle={CHROME_EXTENSION_ENABLED ? "Extension, mobile, or straight from the app" : "Mobile or straight from the app"}>
           <LabelledBars data={data.byCaptureMethod} emptyLabel="Nothing saved yet." humanize />
         </Panel>
       </div>

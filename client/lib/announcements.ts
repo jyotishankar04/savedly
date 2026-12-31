@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/auth";
+import { CHROME_EXTENSION_ENABLED, isExtensionLink } from "@/lib/extension";
 
 export type AnnouncementType = "countdown" | "announcement" | "update";
 export type AnnouncementDisplayMode = "banner" | "full_page";
@@ -53,5 +54,7 @@ export async function deleteAnnouncement(id: string): Promise<{ id: string }> {
 
 /** Public, unauthenticated — the currently active announcement/countdown, or null. */
 export async function getActiveAnnouncement(): Promise<Announcement | null> {
-  return apiFetch<Announcement | null>("/announcements/active");
+  const announcement = await apiFetch<Announcement | null>("/announcements/active");
+  if (!CHROME_EXTENSION_ENABLED && announcement && isExtensionLink(announcement.ctaUrl)) return null;
+  return announcement;
 }
