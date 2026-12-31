@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -54,13 +55,13 @@ const APPS: { value: string; label: string; what: string; commands: string[]; no
     commands: ["cd client", "pnpm install", "pnpm dev"],
     note: "Open localhost:3000 and sign up with an email and password. The first account on a new database is an admin.",
   },
-  {
+  ...(CHROME_EXTENSION_ENABLED ? [{
     value: "extension",
     label: "Extension",
     what: "The Chrome extension, built against your local API.",
     commands: ["cd extension", "pnpm install", "pnpm build:local"],
     note: "Then open chrome://extensions, turn on Developer mode, and load the dist folder with Load unpacked.",
-  },
+  }] : []),
 ];
 
 const STEPS: { title: string; body: string; code?: string[] }[] = [

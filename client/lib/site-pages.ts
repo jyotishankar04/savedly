@@ -1,4 +1,5 @@
 import { competitors } from "@/lib/data/comparisons";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { GITHUB_URL } from "@/lib/open-source";
 
 // The public website, page by page, in plain words. The question box on the
@@ -17,6 +18,12 @@ export interface SitePage {
 
 export const SITE_PAGES: SitePage[] = [
   { id: "home", title: "Home", href: "/", summary: "What Savedly is and how it works, with a box to ask questions." },
+  ...(CHROME_EXTENSION_ENABLED ? [{
+    id: "chrome-extension",
+    title: "Chrome extension",
+    href: "/chrome-extension",
+    summary: "Save pages, highlights and screenshots from Chrome.",
+  }] : []),
   { id: "features", title: "Features", href: "/features", summary: "Every capability explained: saving, automatic summaries and tags, search by meaning, the Ask assistant, collections, the memory graph, the vault, calendar sync and integrations." },
   { id: "how-it-works", title: "How it works", href: "/how-it-works", summary: "What happens to a save step by step (read, summarized, filed, indexed), what the system is made of, and exactly what data leaves it and why." },
   { id: "pricing", title: "Pricing", href: "/pricing", summary: "The hosted plans (Free, Lite, Pro), what each includes, their prices, and how self-hosting compares." },

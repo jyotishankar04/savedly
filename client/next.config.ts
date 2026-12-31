@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CHROME_EXTENSION_ENABLED } from "./lib/extension";
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
@@ -31,8 +32,13 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   async redirects() {
     return [
+      ...(!CHROME_EXTENSION_ENABLED ? [
+        { source: "/chrome-extension", destination: "/features", permanent: false },
+        { source: "/help/extension", destination: "/help/docs/get-started/capture", permanent: false },
+        { source: "/help/docs/get-started/extension", destination: "/help/docs/get-started/capture", permanent: false },
+      ] : []),
       { source: "/open-source", destination: "/contribute", permanent: true },
-      ...GUIDE_REDIRECTS.map(([from, to]) => ({
+      ...GUIDE_REDIRECTS.filter(([from]) => CHROME_EXTENSION_ENABLED || from !== "extension").map(([from, to]) => ({
         source: `/help/${from}`,
         destination: `/help/docs/${to}`,
         permanent: true,

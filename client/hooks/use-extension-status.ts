@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 
 /**
  * Whether this browser can take the Savedly extension, and whether it already
@@ -37,9 +38,10 @@ function hasExtension(): boolean {
 }
 
 export function useExtensionStatus(): ExtensionStatus {
-  const [status, setStatus] = useState<ExtensionStatus>("checking");
+  const [status, setStatus] = useState<ExtensionStatus>(CHROME_EXTENSION_ENABLED ? "checking" : "unsupported");
 
   useEffect(() => {
+    if (!CHROME_EXTENSION_ENABLED) return;
     // Everything here reads the browser, so it settles after mount (the
     // server render always says "checking").
     if (!canInstall()) {

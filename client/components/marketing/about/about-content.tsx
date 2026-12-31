@@ -279,7 +279,7 @@ export function AboutContent() {
                   <br className="hidden sm:block" /> Will you help shape it?
                 </h2>
                 <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-white/70">
-                  Savedly is new and made in Bhubaneswar, and everything on it is live, the Chrome extension included.
+                  We build Savedly in Bhubaneswar. You can contribute code, report a bug or suggest a feature.
                 </p>
 
                 <motion.ul

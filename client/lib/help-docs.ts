@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { join, relative, sep } from "node:path";
 
 // The Help Center's guides, read from content/docs (MDX). Used at build time
@@ -99,5 +100,6 @@ function guideFrom(path: string): HelpDocGuide {
 export function helpDocGuides(): HelpDocGuide[] {
   return mdxFiles(DOCS_DIR)
     .filter((path) => !path.endsWith(`${sep}index.mdx`))
-    .map(guideFrom);
+    .map(guideFrom)
+    .filter((guide) => CHROME_EXTENSION_ENABLED || guide.slug !== "extension");
 }

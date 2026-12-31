@@ -1,6 +1,7 @@
 "use client";
 
 import { SELF_HOSTED } from "@/lib/instance";
+import { CHROME_EXTENSION_ENABLED } from "@/lib/extension";
 import { PlainFooter } from "@/components/self-hosted/plain-chrome";
 import Link from "next/link";
 import { useTheme } from "next-themes";
@@ -51,7 +52,7 @@ const sections: { title: string; links: FooterLink[] }[] = [
       { label: "How it works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "Integrations", href: "/#integrations" },
-      { label: "Chrome extension", href: "/chrome-extension" },
+      ...(CHROME_EXTENSION_ENABLED ? [{ label: "Chrome extension", href: "/chrome-extension" }] : []),
       { label: "Changelog", href: "/changelog" },
       { label: "Roadmap", href: "/roadmap" },
       { label: "Self-hosting", href: "/help/docs/self-host/self-host" },
