@@ -91,7 +91,7 @@ export default function Popup() {
   useEffect(() => {
     if (typeof chrome === "undefined" || !chrome.storage) return;
     chrome.storage.local.get([SHOW_FLOATING_ICON_STORAGE_KEY], (result) => {
-      setShowFloatingIcon(result[SHOW_FLOATING_ICON_STORAGE_KEY] ?? true);
+      setShowFloatingIcon(result[SHOW_FLOATING_ICON_STORAGE_KEY] !== false);
     });
   }, []);
 
