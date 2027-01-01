@@ -17,8 +17,10 @@ import {
   HistoryIcon as History,
   PlusSignIcon as Plus,
   InboxIcon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { useUser } from "@/context/UserContext";
+import { useNewYearGreeting } from "@/components/new-year";
 import { useMemoriesQuery, useCollectionsQuery, useInboxCountQuery } from "@/context/MemoryContext";
 import { useInsightsQuery } from "@/hooks/use-insights";
 import { humanizeLabel } from "@/lib/insights";
@@ -89,6 +91,7 @@ export default function HomePage() {
   }, []);
   const { user } = useUser();
   const firstName = (user.name ?? user.email).split(/\s+/)[0];
+  const newYear = useNewYearGreeting();
   const greeting = greetingForHour(new Date().getHours());
 
   // One page of saves feeds both "Recently saved" and the rediscovery pick.
@@ -117,7 +120,12 @@ export default function HomePage() {
       {/* Greeting */}
       <header className="space-y-1.5" data-tour="greeting">
         <h1 className="text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
-          {greeting}, {firstName}.
+          {newYear ? (
+            <>
+              Happy New Year, {firstName}!{" "}
+              <HugeiconsIcon aria-hidden="true" icon={SparklesIcon} strokeWidth={2} className="inline size-6 align-middle text-amber-500 dark:text-amber-200" />
+            </>
+          ) : `${greeting}, ${firstName}.`}
         </h1>
         <p className="text-[15px] text-muted-foreground">
           {insights && insights.totals.memories > 0 ? (

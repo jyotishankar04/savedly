@@ -11,8 +11,10 @@ import {
   Cancel01Icon as CloseIcon,
   FolderLibraryIcon as OrganizeIcon,
   Search01Icon as SearchIcon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { Navbar } from "@/components/marketing/navbar";
+import { NewYearProvider, useNewYearGreeting } from "@/components/new-year";
 import { ChromeLogo } from "@/components/chrome-logo";
 import { CHROME_EXTENSION_ENABLED, CHROME_WEB_STORE_URL } from "@/lib/extension";
 import { ProductHuntBadge } from "@/components/marketing/product-hunt-badge";
@@ -336,6 +338,18 @@ function Switcher() {
   );
 }
 
+function NewYearWish() {
+  const celebrating = useNewYearGreeting();
+  if (!celebrating) return null;
+
+  return (
+    <p className="inline-flex items-center gap-2 text-sm font-medium tracking-tight text-foreground/85 sm:text-base">
+      <HugeiconsIcon icon={SparklesIcon} aria-hidden="true" strokeWidth={2} className="size-5 text-amber-500 dark:text-amber-200" />
+      Happy New Year from Savedly!
+    </p>
+  );
+}
+
 export function HeroSwitcher() {
   const cta = useAuthCta();
   const reduce = useReducedMotion();
@@ -352,6 +366,7 @@ export function HeroSwitcher() {
     // z-40 and `isolate`: the fixed navbar lives in here and must stay above
     // anything with a z-index further down the page.
     <section className="relative isolate z-40 bg-background pb-6 font-sans antialiased selection:bg-primary/25">
+      <NewYearProvider>
       <Navbar />
 
       {/* A soft wash of the brand blue from the top, spreading down and out as the page loads. */}
@@ -365,9 +380,10 @@ export function HeroSwitcher() {
       />
 
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 pt-32 text-center sm:px-8 md:pt-40">
-        <motion.div {...rise(0)}>
+        <NewYearWish />
+        {/* <motion.div {...rise(0)}>
           <ProductHuntBadge variant="featured" height={40} />
-        </motion.div>
+        </motion.div> */}
 
         <motion.h1
           {...rise(0.06)}
@@ -408,6 +424,7 @@ export function HeroSwitcher() {
       </div>
 
       <Switcher />
+      </NewYearProvider>
     </section>
   );
 }
