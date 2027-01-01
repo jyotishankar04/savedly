@@ -1660,8 +1660,8 @@ packages:
   js-tiktoken@1.0.21:
     resolution: {integrity: sha512-biOj/6M5qdgx5TKjDnFT1ymSpM5tbd3ylwDtrQvFQSu0Z7bBYko2dF+W/aUkXUPuk6IVpRxk/3Q2sHOzGlS36g==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsbi@4.3.2:
@@ -3497,7 +3497,7 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -3542,7 +3542,7 @@ snapshots:
       '@langchain/openai': 0.6.17(@langchain/core@1.2.9(@opentelemetry/api@1.9.1)(openai@7.8.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(undici@7.30.1)(zod@4.6.6)))
       '@langchain/textsplitters': 0.1.0(@langchain/core@1.2.9(@opentelemetry/api@1.9.1)(openai@7.8.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(undici@7.30.1)(zod@4.6.6)))
       js-tiktoken: 1.0.21
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       jsonpointer: 5.0.1
       langsmith: 0.3.87(@opentelemetry/api@1.9.1)(openai@7.8.0(@aws-sdk/credential-provider-node@3.972.81)(@smithy/signature-v4@5.7.3)(undici@7.30.1)(zod@4.6.6))
       openapi-types: 12.1.3
