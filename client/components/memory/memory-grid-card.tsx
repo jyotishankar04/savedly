@@ -169,13 +169,14 @@ export function MemoryGridCard({ item, href, onClick, redirectTo, selected = fal
 
   if (href) {
     return (
-      <Link href={href} className={className} {...selectableProps(selecting, onSelect, { id: item.id, title: item.title, selected })}>
+      <Link href={href} data-snow-card className={className} {...selectableProps(selecting, onSelect, { id: item.id, title: item.title, selected })}>
         {content}
       </Link>
     );
   }
   return (
     <div
+      data-snow-card
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
