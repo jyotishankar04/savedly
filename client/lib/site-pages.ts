@@ -18,6 +18,7 @@ export interface SitePage {
 
 export const SITE_PAGES: SitePage[] = [
   { id: "home", title: "Home", href: "/", summary: "What Savedly is and how it works, with a box to ask questions." },
+  { id: "ai-second-brain", title: "What is an AI second brain?", href: "/ai-second-brain", summary: "How to save an article and screenshot, find them by meaning, and ask a question with linked sources." },
   ...(CHROME_EXTENSION_ENABLED ? [{
     id: "chrome-extension",
     title: "Chrome extension",

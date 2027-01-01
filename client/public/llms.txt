@@ -1,16 +1,22 @@
-# Savedly AI Context
+# Savedly
 
-> This file provides context for LLMs and AI agents interacting with the Savedly platform.
-
-Savedly is an open-source personal memory tool that helps users save links, notes, images, documents, and voice memos. It automatically extracts, summarizes, tags, and embeds saved content for hybrid search (keyword and semantic).
+> Savedly is an open-source AI second brain for links, notes, screenshots, documents, videos and voice memos. Search by keyword or meaning and ask questions with links to the saved sources.
 
 ## Key Features
 - Automatic Enrichment: Auto-summarizes, tags, and embeds content upon capture.
 - Hybrid Search: Combines keyword search with semantic similarity.
-- Ask Savedly: AI assistant that answers questions based strictly on a user's saved content.
+- Ask Savedly: Answers questions about your saves and links to the sources it used.
 - Self-Hosting: Fully open-source (AGPL v3). Users can self-host and bring their own AI API keys.
 
-## Important Links
-- Pricing: /pricing.md
-- Setup Guide: /help/self-host
-- Repository: https://github.com/jyotishankar04/saveforlatter
+## Guides
+
+- [AI second brain](https://savedly.app/ai-second-brain): A worked example with an article and screenshot.
+- [How Savedly works](https://savedly.app/how-it-works): Capture, indexing, retrieval and data flow.
+- [Search](https://savedly.app/help/docs/find/search): Keyword and semantic search.
+- [Ask Savedly](https://savedly.app/help/docs/ai/ask): Questions, answers and sources.
+- [Self-hosting](https://savedly.app/help/docs/self-host/self-host): Install and maintain your own instance.
+
+## Product
+- [Pricing](https://savedly.app/pricing.md): Hosted and self-hosted plans.
+- [Privacy](https://savedly.app/privacy): Data handling and AI processing.
+- [Source code](https://github.com/jyotishankar04/savedly): The AGPL-3.0 repository.

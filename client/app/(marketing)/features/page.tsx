@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/marketing/navbar";
 import MainFooter from "@/components/marketing/landing/main-footer";
@@ -11,11 +10,6 @@ import { PrivacySection } from "@/components/marketing/landing/privacy-section";
 import { FinalCtaSection } from "@/components/marketing/landing/final-cta-section";
 import { HeroReveal } from "@/components/marketing/motion/hero-reveal";
 import { Reveal } from "@/components/marketing/motion/reveal";
-
-export const metadata: Metadata = {
-  title: "Features · Savedly",
-  description: "Everything Savedly does: search by meaning, Ask, automatic filing, sharing, a calendar, a vault and integrations.",
-};
 
 // The whole product on one page, built from the same sections as the home
 // page (one source of truth per feature: an edit to the Ask block shows on
@@ -59,7 +53,11 @@ export default function FeaturesPage() {
                 <br className="hidden sm:block" /> Savedly does
               </h1>
               <p data-hero-after className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground lg:justify-self-end">
-                Save anything, and find it again from whatever you remember about it. Each part below is shown working, with the same examples all the way down. For what happens behind it, see{" "}
+                See how to use Savedly as an{" "}
+                <Link href="/ai-second-brain" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">
+                  AI second brain
+                </Link>
+                {" "}or explore the features below. For a look behind the scenes, see{" "}
                 <Link href="/how-it-works" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">
                   how it works
                 </Link>

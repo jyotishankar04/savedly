@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -25,11 +25,11 @@ import { QuickWays } from "@/components/marketing/extension/quick-ways";
 import { CHROME_WEB_STORE_URL } from "@/lib/extension";
 import { GITHUB_URL } from "@/lib/open-source";
 
-export const metadata: Metadata = {
-  title: "Chrome extension · Savedly",
-  description: "Save any page in one click, highlight what matters, keep Savedly open beside the page, and find things again from the address bar. What the Savedly extension for Chrome does, and what it can see.",
-  alternates: { canonical: "/chrome-extension" },
-};
+export const metadata = marketingMetadata(
+  "/chrome-extension",
+  "Chrome extension · Savedly",
+  "Save any page in one click, highlight what matters, keep Savedly open beside the page, and find things again from the address bar. What the Savedly extension for Chrome does, and what it can see.",
+);
 
 // What the extension (extension/ in this repo) does, as it works in version
 // 1.2. The pictures are screenshots of the real extension (the same ones its

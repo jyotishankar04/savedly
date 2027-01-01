@@ -23,14 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Post not found · Savedly" };
 
+  const title = `${post.title} · Savedly`;
   const description = post.excerpt ?? undefined;
   return {
-    title: `${post.title} · Savedly`,
+    title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
-      title: post.title,
+      title,
       description,
       url: `/blog/${post.slug}`,
       publishedTime: post.publishedAt ?? undefined,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [blogAuthor(post.authorName).name],
       tags: post.tags,
       // With no cover, the site's own preview image is used.
-      ...(post.coverImageUrl ? { images: [{ url: post.coverImageUrl }] } : {}),
+      images: [{ url: post.coverImageUrl ?? "/opengraph-image.png" }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description, ...(post.coverImageUrl ? { images: [post.coverImageUrl] } : {}) },
+    twitter: { card: "summary_large_image", title, description, images: [post.coverImageUrl ?? "/twitter-image.png"] },
   };
 }
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import Link from "next/link";
 import { Navbar } from "@/components/marketing/navbar";
 import MainFooter from "@/components/marketing/landing/main-footer";
@@ -10,11 +10,11 @@ import { changelogEntries, changelogMonths } from "@/lib/changelog";
 import { getRoadmap } from "@/lib/roadmap";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Roadmap · Savedly",
-  description: "What Savedly is building now, what's next, and everything shipped so far. Vote for what you'd use most, or suggest something new.",
-  alternates: { canonical: "/roadmap" },
-};
+export const metadata = marketingMetadata(
+  "/roadmap",
+  "Roadmap · Savedly",
+  "What Savedly is building now, what's next, and everything shipped so far. Vote for what you'd use most, or suggest something new.",
+);
 
 // The roadmap, after @shadcnstore/roadmap-1's idea of publishing order rather
 // than dates: Now is the only part marked, Next is roughly in order and takes

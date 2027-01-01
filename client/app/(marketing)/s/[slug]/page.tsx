@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // sets, so the two can't disagree.
     robots: meta.allowSearchIndexing ? { index: true, follow: true } : NOINDEX,
     openGraph: {
+      url: `/s/${slug}`,
       title: meta.title,
       description,
       type: "article",

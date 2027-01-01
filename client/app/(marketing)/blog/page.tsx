@@ -1,16 +1,8 @@
-import type { Metadata } from "next";
 import { Navbar } from "@/components/marketing/navbar";
 import MainFooter from "@/components/marketing/landing/main-footer";
 import { BlogIndex } from "@/components/marketing/blog/blog-index";
 import { getPublishedPosts } from "@/lib/blog";
 import { coverLoads } from "@/lib/blog-cover";
-
-export const metadata: Metadata = {
-  title: "Blog · Savedly",
-  description: "Notes from building Savedly: how it works, what changed, and what we learned along the way.",
-  alternates: { canonical: "/blog" },
-};
-
 
 // The post list. Read on the server (lib/blog.ts), so the posts are in the
 // page a search engine or a link preview sees; filtering by topic and paging
