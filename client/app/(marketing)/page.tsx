@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
+import { SITE_URL } from "@/lib/site-url";
 import { WhatsNewPopup } from "@/components/whats-new/whats-new-popup";
 import { HeroSwitcher } from "@/components/marketing/landing/hero-switcher";
 import { StepsSection } from "@/components/marketing/landing/steps-section";
@@ -14,8 +15,30 @@ import { FinalCtaSection } from "@/components/marketing/landing/final-cta-sectio
 import MainFooter from "@/components/marketing/landing/main-footer";
 import { Reveal } from "@/components/marketing/motion/reveal";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+const description = "Save links, notes, screenshots, PDFs and videos with Savedly. Search by meaning or ask questions with linked sources.";
+export const metadata = marketingMetadata("/", "Savedly — Open-Source AI Second Brain", description);
+
+const site = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Savedly",
+      url: SITE_URL,
+      mainEntity: { "@id": `${SITE_URL}/#app` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#app`,
+      name: "Savedly",
+      url: SITE_URL,
+      description,
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: `${SITE_URL}/pricing` },
+    },
+  ],
 };
 
 /**
@@ -35,18 +58,7 @@ export default function MarketingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Savedly",
-            "applicationCategory": "Productivity",
-            "operatingSystem": "Any",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            }
-          }),
+          __html: JSON.stringify(site).replace(/</g, "\\u003c"),
         }}
       />
       <WhatsNewPopup />

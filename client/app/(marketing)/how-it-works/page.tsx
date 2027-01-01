@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import Link from "next/link";
 import { Navbar } from "@/components/marketing/navbar";
 import MainFooter from "@/components/marketing/landing/main-footer";
@@ -8,11 +8,11 @@ import { HeroReveal } from "@/components/marketing/motion/hero-reveal";
 import { Reveal, RevealList } from "@/components/marketing/motion/reveal";
 import { GITHUB_URL, INSTALL_COMMAND, LICENSE } from "@/lib/open-source";
 
-export const metadata: Metadata = {
-  title: "How it works · Savedly",
-  description: "What happens between pressing Save and finding it again: how Savedly reads, files and indexes what you save, what runs where, and what leaves your server.",
-  alternates: { canonical: "/how-it-works" },
-};
+export const metadata = marketingMetadata(
+  "/how-it-works",
+  "How it works · Savedly",
+  "What happens between pressing Save and finding it again: how Savedly reads, files and indexes what you save, what runs where, and what leaves your server.",
+);
 
 // The product explained from the inside, for people who want to know what
 // happens to what they save: one save followed step by step, what the
@@ -63,11 +63,15 @@ export default function HowItWorksPage() {
               <br className="hidden sm:block" /> works
             </h1>
             <p data-hero-after className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground lg:justify-self-end">
-              What happens between pressing Save and finding it again, what the system is made of, and what leaves it. All of it is in the{" "}
+              Follow a save from capture to search, including what data leaves your server. For a practical example, try the{" "}
+              <Link href="/ai-second-brain" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">
+                AI second brain guide
+              </Link>
+              . You can also read the{" "}
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground">
                 open source code
               </a>
-              , so none of it has to be taken on trust.
+              .
             </p>
           </div>
         </HeroReveal>

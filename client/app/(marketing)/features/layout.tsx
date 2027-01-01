@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 
-export const metadata: Metadata = {
-  title: "Features — Savedly",
-  description: "Explore the capabilities of Savedly: automatic enrichment, hybrid search, the Ask assistant, private vault, and calendar sync.",
-  alternates: { canonical: "/features" },
-};
+export const metadata = marketingMetadata(
+  "/features",
+  "Features · Savedly",
+  "Everything Savedly does: search by meaning, Ask, automatic filing, sharing, a calendar, a vault and integrations.",
+);
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

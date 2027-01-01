@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: "Savedly",
-  openGraph: { type: "website", siteName: "Savedly", title: TITLE, description: DESCRIPTION, url: "/" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Savedly" },
+  twitter: { card: "summary_large_image" },
   // Installed to an iPhone's home screen, open full-screen under this name.
   appleWebApp: { capable: true, title: "Savedly", statusBarStyle: "default" },
 };
