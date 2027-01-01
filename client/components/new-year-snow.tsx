@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 
-const CARD_SELECTOR = '[data-slot="card"], [data-snow-card], .bg-card';
+// Only explicitly marked surfaces collect snow. Background colors also occur on
+// controls and on overlapping slides that stay mounted while hidden.
+const CARD_SELECTOR = "[data-snow-card]";
 const IGNORE_ANCESTOR_SELECTOR =
-  '[role="dialog"], [data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="popover-content"], [data-radix-popper-content-wrapper]';
+  '[data-snow-ignore], [aria-hidden="true"], [role="dialog"], [data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="popover-content"], [data-radix-popper-content-wrapper]';
 
 const BIN_SIZE = 5;
 const EDGE_BIN_SIZE = 5;
-const EDGE_BIN_COUNT = 6; // ~30px down upper-left & upper-right edges
+const EDGE_BIN_COUNT = 3;
 const BRUSH_RADIUS = 28;
 const MAX_SCATTER_PARTICLES = 220;
 
@@ -127,6 +129,7 @@ function createCardSnow(el: HTMLElement, rect: DOMRect): CardSnow {
   const radiusTR = Math.min(rawTR, maxR);
 
   const count = Math.max(8, Math.ceil(rect.width / BIN_SIZE));
+  // All edges start empty. Only flakes that land add to the accumulation.
   const bins = new Float32Array(count);
   const maxBins = new Float32Array(count);
 
@@ -142,8 +145,6 @@ function createCardSnow(el: HTMLElement, rect: DOMRect): CardSnow {
       0.2 * Math.cos(t * Math.PI * 7.2 + phaseB);
     const maxH = (4.2 + wave * 4.2) * (0.45 + 0.55 * edgeFade);
     maxBins[i] = maxH;
-    // Start with a light initial dusting so edges already look wintry on load.
-    bins[i] = maxH * (0.28 + Math.random() * 0.22);
   }
 
   const leftEdge = new Float32Array(EDGE_BIN_COUNT);
@@ -155,8 +156,6 @@ function createCardSnow(el: HTMLElement, rect: DOMRect): CardSnow {
     const taper = 1 - i / EDGE_BIN_COUNT;
     leftEdgeMax[i] = (2.2 + Math.random() * 1.4) * taper * taper;
     rightEdgeMax[i] = (2.2 + Math.random() * 1.4) * taper * taper;
-    leftEdge[i] = leftEdgeMax[i] * (0.35 + Math.random() * 0.25);
-    rightEdge[i] = rightEdgeMax[i] * (0.35 + Math.random() * 0.25);
   }
 
   return {
@@ -254,23 +253,10 @@ export function InteractiveSnowfall() {
       const nodes = document.querySelectorAll<HTMLElement>(CARD_SELECTOR);
       for (let i = 0; i < nodes.length; i++) {
         const el = nodes[i];
-        if (
-          el.tagName === "INPUT" ||
-          el.tagName === "TEXTAREA" ||
-          el.tagName === "SELECT" ||
-          el.hasAttribute("data-snow-ignore") ||
-          el.closest(IGNORE_ANCESTOR_SELECTOR)
-        ) {
-          continue;
-        }
+        if (el.closest(IGNORE_ANCESTOR_SELECTOR)) continue;
         const rect = el.getBoundingClientRect();
         if (rect.width < 90 || rect.height < 52) continue;
         if (rect.width > vw * 0.94 && rect.height > vh * 0.85) continue;
-
-        const style = window.getComputedStyle(el);
-        if (style.display === "none" || style.visibility === "hidden" || parseFloat(style.opacity) === 0) {
-          continue;
-        }
 
         found.add(el);
         const existing = cards.get(el);
@@ -377,7 +363,7 @@ export function InteractiveSnowfall() {
     }
 
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime: number | undefined;
 
     function drawCardSnow(
       card: CardSnow,
@@ -392,7 +378,7 @@ export function InteractiveSnowfall() {
       ctx.rect(clip.left, clip.top - 12, clip.width, clip.height + 12);
       ctx.clip();
 
-      const fill = isDark ? "rgba(244, 249, 255, 0.9)" : "rgba(255, 255, 255, 0.96)";
+      const fill = isDark ? "rgba(244, 249, 255, 0.78)" : "rgba(255, 255, 255, 0.96)";
       const stroke = isDark ? "rgba(186, 224, 255, 0.28)" : "rgba(120, 168, 208, 0.42)";
 
       ctx.fillStyle = fill;
@@ -460,8 +446,8 @@ export function InteractiveSnowfall() {
         ctx.stroke();
       }
 
-      // Upper-left edge cling
-      const leftStartY = rect.top + Math.max(radiusTL * 0.65, 4);
+      // Start the side drifts where the rounded corners meet the straight edges.
+      const leftStartY = rect.top + radiusTL;
       let hasLeft = false;
       for (let k = 0; k < leftEdge.length; k++) {
         if (leftEdge[k] > 0.15) {
@@ -483,7 +469,7 @@ export function InteractiveSnowfall() {
       }
 
       // Upper-right edge cling
-      const rightStartY = rect.top + Math.max(radiusTR * 0.65, 4);
+      const rightStartY = rect.top + radiusTR;
       let hasRight = false;
       for (let k = 0; k < rightEdge.length; k++) {
         if (rightEdge[k] > 0.15) {
@@ -514,7 +500,7 @@ export function InteractiveSnowfall() {
         return;
       }
 
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = lastTime === undefined ? 0 : Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
       if (!ctx) return;
@@ -527,10 +513,12 @@ export function InteractiveSnowfall() {
       // Gather visible cards with live rects & clip regions
       const visibleCards: { card: CardSnow; rect: DOMRect; clip: Rect }[] = [];
       for (const card of cards.values()) {
-        if (!card.el.isConnected) continue;
+        if (!card.el.isConnected || card.el.closest(IGNORE_ANCESTOR_SELECTOR)) continue;
         const rect = card.el.getBoundingClientRect();
         if (rect.width < 90 || rect.height < 52) continue;
         if (rect.bottom < -20 || rect.top > vh + 20 || rect.right < -20 || rect.left > vw + 20) continue;
+
+        if (card.el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) continue;
 
         const clip = computeClipRect(card.clipAncestors, vw, vh);
         if (clip.width <= 0 || clip.height <= 0) continue;
@@ -569,7 +557,7 @@ export function InteractiveSnowfall() {
             }
           }
 
-          const leftStartY = rect.top + Math.max(radiusTL * 0.65, 4);
+          const leftStartY = rect.top + radiusTL;
           for (let k = 0; k < leftEdge.length; k++) {
             if (leftEdge[k] <= 0.05) continue;
             const py = leftStartY + (k + 0.5) * EDGE_BIN_SIZE;
@@ -581,7 +569,7 @@ export function InteractiveSnowfall() {
             }
           }
 
-          const rightStartY = rect.top + Math.max(radiusTR * 0.65, 4);
+          const rightStartY = rect.top + radiusTR;
           for (let k = 0; k < rightEdge.length; k++) {
             if (rightEdge[k] <= 0.05) continue;
             const py = rightStartY + (k + 0.5) * EDGE_BIN_SIZE;
@@ -643,12 +631,12 @@ export function InteractiveSnowfall() {
             const surfaceY = getCornerSurfaceY(f.x, rect, card.radiusTL, card.radiusTR);
             if (surfaceY < clip.top || surfaceY > clip.bottom) continue;
 
-            if (prevY <= surfaceY + 3 && f.y >= surfaceY - 1) {
+            if (prevY < surfaceY && f.y >= surfaceY) {
               const binIdx = Math.min(
                 card.bins.length - 1,
                 Math.max(0, Math.floor((f.x - rect.left) / BIN_SIZE)),
               );
-              const gain = f.size * 0.34;
+              const gain = f.size * 0.22;
               if (card.bins[binIdx] < card.maxBins[binIdx]) {
                 card.bins[binIdx] = Math.min(card.maxBins[binIdx], card.bins[binIdx] + gain);
                 if (binIdx > 0) {
