@@ -1,3 +1,4 @@
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
@@ -56,9 +57,9 @@ export async function generateMetadata(props: { params: Promise<{ slug?: string[
     notFound();
   }
 
-  return {
-    title: `${page.data.title} · Help · Savedly`,
-    description: page.data.description,
-    alternates: { canonical: page.url },
-  };
+  return marketingMetadata(
+    page.url,
+    `${page.data.title} · Help · Savedly`,
+    page.data.description,
+  );
 }

@@ -23,6 +23,7 @@ export const revalidate = 3600;
  */
 const MARKETING_PAGES: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
+  { path: "/ai-second-brain", priority: 0.9 },
   { path: "/features", priority: 0.9 },
   { path: "/how-it-works", priority: 0.9 },
   ...(CHROME_EXTENSION_ENABLED ? [{ path: "/chrome-extension", priority: 0.8 }] : []),

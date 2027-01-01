@@ -1,3 +1,4 @@
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { competitors } from "@/lib/data/comparisons";
@@ -14,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const competitor = competitors.find((c) => c.slug === slug);
   if (!competitor) return {};
 
-  return {
-    title: `Savedly vs ${competitor.name}: an open-source ${competitor.name} alternative`,
-    description: `Savedly and ${competitor.name} side by side: what each keeps, how you find things again, sharing, privacy and price, and when ${competitor.name} is the better fit.`,
-    alternates: { canonical: `/vs/${slug}` },
-  };
+  return marketingMetadata(
+    `/vs/${slug}`,
+    `Savedly vs ${competitor.name}: an open-source ${competitor.name} alternative`,
+    `Savedly and ${competitor.name} side by side: what each keeps, how you find things again, sharing, privacy and price, and when ${competitor.name} is the better fit.`,
+  );
 }
 
 export default async function ComparisonPage({ params }: Props) {

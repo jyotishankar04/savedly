@@ -4,7 +4,7 @@ import { SELF_HOSTED } from "@/lib/instance";
 
 // Pages that only make sense for the hosted product. A self-hosted install
 // doesn't serve them: each one sends the visitor into the app instead.
-const HOSTED_ONLY = ["/about", "/blog", "/changelog", "/community", "/features", "/pricing", "/vs", "/waitlist", "/contact"];
+const HOSTED_ONLY = ["/about", "/ai-second-brain", "/blog", "/changelog", "/community", "/features", "/pricing", "/vs", "/waitlist", "/contact"];
 
 const ACCESS_TOKEN_COOKIE = "savedly_access_token";
 

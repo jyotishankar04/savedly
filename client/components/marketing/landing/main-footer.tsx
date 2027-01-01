@@ -49,6 +49,7 @@ const sections: { title: string; links: FooterLink[] }[] = [
     title: "Product",
     links: [
       { label: "Features", href: "/features" },
+      { label: "AI second brain", href: "/ai-second-brain" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Pricing", href: "/pricing" },
       { label: "Integrations", href: "/#integrations" },
