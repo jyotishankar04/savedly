@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/auth";
+import { CHROME_EXTENSION_ENABLED, isExtensionLink } from "@/lib/extension";
 
 export type WhatsNewKind = "feature" | "new" | "improved" | "upcoming";
 
@@ -42,7 +43,16 @@ export const WHATS_NEW_KIND_LABEL: Record<WhatsNewKind, string> = {
 
 /** Public, unauthenticated: the active cards, in the order the stack shows them. */
 export async function getActiveWhatsNew(): Promise<WhatsNewCardData[]> {
-  return apiFetch<WhatsNewCardData[]>("/whats-new/active");
+  const cards = await apiFetch<WhatsNewCardData[]>("/whats-new/active");
+  if (CHROME_EXTENSION_ENABLED) return cards;
+
+  // Older tours are stored in the database and can still link to the extension.
+  return cards
+    .filter((card) => !isExtensionLink(card.ctaUrl) && !card.imageUrl?.startsWith("/extension/"))
+    .map((card) => ({
+      ...card,
+      bullets: card.bullets.map((bullet) => bullet.replace(" and in the extension", "")),
+    }));
 }
 
 export async function listWhatsNew(): Promise<WhatsNewItem[]> {

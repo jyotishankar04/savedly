@@ -27,7 +27,7 @@ import { getCalendarConnectUrl, type CalendarProviderKey } from "@/lib/calendar-
 import { getServerConfig } from "@/lib/server-config";
 import { useCalendarConnectionsQuery, useDisconnectCalendarMutation } from "@/hooks/use-calendar";
 import { cn } from "@/lib/utils";
-import { CHROME_WEB_STORE_URL } from "@/lib/extension";
+import { CHROME_EXTENSION_ENABLED, CHROME_WEB_STORE_URL } from "@/lib/extension";
 import { usePlanFeature } from "@/hooks/use-plan-limit";
 import { ProBadge } from "@/components/plan-limit-notice";
 import { ConnectLink } from "@/components/integrations/connect-link";
@@ -48,7 +48,8 @@ function GoogleLogo({ className }: { className?: string }) {
 }
 
 type Category = "Calendar" | "Notes" | "Bookmarks & reading" | "Social" | "Messaging" | "Developer" | "Browser";
-const CATEGORIES: Category[] = ["Calendar", "Notes", "Bookmarks & reading", "Social", "Messaging", "Developer", "Browser"];
+const CATEGORIES: Category[] = ["Calendar", "Notes", "Bookmarks & reading", "Social", "Messaging", "Developer"];
+if (CHROME_EXTENSION_ENABLED) CATEGORIES.push("Browser");
 
 /**
  * Connectors that are planned but not built. They're listed so people can
@@ -65,7 +66,7 @@ interface PlannedIntegration {
   key: string;
   title: string;
   category: Category;
-  how: "Sync" | "Send to bot" | "Extension" | "Share & extension";
+  how: "Sync" | "Send to bot" | "Extension" | "Share & extension" | "Share";
   description: string;
   brings: string[];
   icon: IconSvgElement;
@@ -122,7 +123,7 @@ const PLANNED: PlannedIntegration[] = [
     key: "youtube",
     title: "YouTube",
     category: "Social",
-    how: "Share & extension",
+    how: CHROME_EXTENSION_ENABLED ? "Share & extension" : "Share",
     description: "Save a video and get a summary of what's in it, so you can find it by what was said, not just its title.",
     brings: ["The video, with its title and channel", "A summary of the content", "Share it straight from the YouTube app"],
     icon: YoutubeIcon,
@@ -132,7 +133,7 @@ const PLANNED: PlannedIntegration[] = [
     key: "x-twitter",
     title: "X (Twitter)",
     category: "Social",
-    how: "Share & extension",
+    how: CHROME_EXTENSION_ENABLED ? "Share & extension" : "Share",
     description: "Save a post or a whole thread. X doesn't let apps read your bookmarks, so you save them one at a time.",
     brings: ["The post's text and author", "Full threads, in order", "Images and links in the post"],
     icon: NewTwitterIcon,
@@ -142,7 +143,7 @@ const PLANNED: PlannedIntegration[] = [
     key: "instagram",
     title: "Instagram",
     category: "Social",
-    how: "Share & extension",
+    how: CHROME_EXTENSION_ENABLED ? "Share & extension" : "Share",
     description: "Keep a post or reel with its caption, and find it later by what it was about.",
     brings: ["Posts and reels", "The caption and account", "Shared from the Instagram app"],
     icon: InstagramIcon,
@@ -152,7 +153,7 @@ const PLANNED: PlannedIntegration[] = [
     key: "linkedin",
     title: "LinkedIn",
     category: "Social",
-    how: "Share & extension",
+    how: CHROME_EXTENSION_ENABLED ? "Share & extension" : "Share",
     description: "Save posts and articles worth coming back to, outside a feed that buries them.",
     brings: ["Posts and their author", "Articles, with their full text", "Job listings you want to keep"],
     icon: Linkedin01Icon,
@@ -356,8 +357,10 @@ export default function IntegrationsPage() {
   const redditLive = serverConfig?.redditSaved === true;
   const { data: reddit } = useRedditConnection(redditLive);
   const redditPlan = PLANNED.find((p) => p.key === "reddit")!;
-  const planned = PLANNED.filter(
-    (p) => !(githubLive && p.key === "github") && !(redditLive && p.key === "reddit")
+  const planned = PLANNED.filter((p) =>
+    !(githubLive && p.key === "github") &&
+    !(redditLive && p.key === "reddit") &&
+    (CHROME_EXTENSION_ENABLED || p.key !== "browser-extension"),
   );
   function isCalendarConnected(provider: CalendarProviderKey): boolean {
     return calendarConnections?.some((c) => c.provider === provider) ?? false;

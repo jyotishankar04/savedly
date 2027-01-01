@@ -54,6 +54,7 @@ function formatMb(mb: number): string {
  */
 export async function assertWithinLimit(userId: string, limitType: PlanLimitType, delta = 1, dbClient: DbOrTx = db): Promise<void> {
   const result = await checkLimit(userId, limitType, delta, dbClient);
+  console.log("Plans limits", result);
   if (result.ok) return;
   const message =
     LIMIT_MESSAGES[limitType]?.(result.limitValue!, result.planName) ??

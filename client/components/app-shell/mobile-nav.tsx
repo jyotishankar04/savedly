@@ -22,6 +22,7 @@ import { LogoMark } from "@/components/logo";
 import { UpgradeBadge, UpgradeCard } from "@/components/upgrade-card";
 import { COLLECTIONS_PREVIEW_COUNT, isNavItemActive, type AppNav, type NavItem } from "./nav";
 import { useLogout } from "./use-logout";
+import { SnowfallToggle } from "@/components/new-year";
 
 // The phone menu's rows: taller than the sidebar's, for a thumb.
 const MOBILE_MENU_ROW =
@@ -178,6 +179,7 @@ export function MobileNavigation({
             </nav>
 
             <div className="space-y-0.5 border-t border-border/40 px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+              <SnowfallToggle mobile />
               <MobileMenuLink item={{ label: "Settings", href: "/app/settings", icon: Settings }} active={isNavItemActive(pathname, "/app/settings")} onNavigate={() => setMobileMenuOpen(false)} />
               <Link href="/help" onClick={() => setMobileMenuOpen(false)} className={cn(MOBILE_MENU_ROW, "text-foreground active:bg-muted")}>
                 <HugeiconsIcon icon={HelpCircle} strokeWidth={2} className="h-5 w-5 shrink-0 text-muted-foreground" />
