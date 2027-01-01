@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon as ArrowRight, Bug01Icon as Bug, Mail01Icon as Mail, Search01Icon as Search } from "@hugeicons/core-free-icons";
@@ -7,11 +7,11 @@ import { hostedHref } from "@/lib/instance";
 import { HeroReveal } from "@/components/marketing/motion/hero-reveal";
 import { Reveal, RevealList } from "@/components/marketing/motion/reveal";
 
-export const metadata: Metadata = {
-  title: "Help Center · Savedly",
-  description: "Step-by-step guides for every Savedly feature, plus a live model chooser for picking your AI models.",
-  alternates: { canonical: "/help" },
-};
+export const metadata = marketingMetadata(
+  "/help",
+  "Help Center · Savedly",
+  "Step-by-step guides for every Savedly feature, plus a live model chooser for picking your AI models.",
+);
 
 export default function HelpHubPage() {
   return (

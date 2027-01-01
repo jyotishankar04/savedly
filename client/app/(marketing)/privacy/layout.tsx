@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { marketingMetadata } from "@/lib/marketing-metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Savedly",
-  description: "Read our privacy policy and learn how we protect your personal memory.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata = marketingMetadata(
+  "/privacy",
+  "Privacy Policy — Savedly",
+  "Read our privacy policy and learn how we protect your personal memory.",
+);
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;

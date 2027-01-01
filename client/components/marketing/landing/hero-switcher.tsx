@@ -394,7 +394,11 @@ export function HeroSwitcher() {
         </motion.h1>
 
         <motion.p {...rise(0.14)} className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground">
-          Links, notes, screenshots, PDFs and videos. Savedly reads each one, files it, and finds it again from whatever you remember about it.
+          Savedly is an open-source{" "}
+          <Link href="/ai-second-brain" className="text-foreground underline decoration-foreground/30 underline-offset-4">
+            AI second brain
+          </Link>
+          {" "}for your links, notes, screenshots, PDFs and videos. Search by what you remember or ask a question and follow the sources back to your saves.
         </motion.p>
 
         <motion.div {...rise(0.22)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
